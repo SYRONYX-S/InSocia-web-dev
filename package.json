@@ -11,7 +11,8 @@
     "start": "vite",
     "dev": "vite",
     "build": "vite build && vite build --ssr src/site/server.jsx --outDir .site-render --emptyOutDir && node scripts/prerender.mjs",
-    "preview": "node scripts/preview.mjs"
+    "preview": "node scripts/preview.mjs",
+    "test": "npm run build && node --test scripts/site.test.mjs"
   },
   "dependencies": {
     "react": "19.3.1",
