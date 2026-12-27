@@ -13,7 +13,12 @@
     @apply font-body antialiased overflow-x-hidden bg-white text-[#171717];
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     @apply font-heading tracking-tight text-[#171717];
   }
 }
@@ -40,6 +45,29 @@
 }
 
 ::-webkit-scrollbar-thumb:hover {
+  background: #ED572B;
+}
+
+/* Light-Track Custom Scrollbar for Inner Panels */
+.light-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #D4D4D8 #F5F4F0;
+}
+
+.light-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.light-scrollbar::-webkit-scrollbar-track {
+  background: #F5F4F0;
+}
+
+.light-scrollbar::-webkit-scrollbar-thumb {
+  background: #D4D4D8;
+  border-radius: 9999px;
+}
+
+.light-scrollbar::-webkit-scrollbar-thumb:hover {
   background: #ED572B;
 }
 
@@ -71,6 +99,7 @@
     fill: transparent;
     stroke: #ED572B;
   }
+
   20% {
     stroke-dashoffset: 0;
     opacity: 1;
@@ -78,6 +107,7 @@
     fill: transparent;
     stroke: #ED572B;
   }
+
   30% {
     stroke-dashoffset: 0;
     opacity: 1;
@@ -85,30 +115,37 @@
     fill: #ED572B;
     stroke: #ED572B;
   }
+
   35% {
     transform: scale(1) rotate(1.5deg);
     transform-origin: center bottom;
   }
+
   40% {
     transform: scale(1) rotate(-1.5deg);
     transform-origin: center bottom;
   }
+
   45% {
     transform: scale(1) rotate(1deg);
     transform-origin: center bottom;
   }
+
   50% {
     transform: scale(1) rotate(-1deg);
     transform-origin: center bottom;
   }
+
   55% {
     transform: scale(1) rotate(0.5deg);
     transform-origin: center bottom;
   }
+
   60% {
     transform: scale(1) rotate(0deg);
     transform-origin: center bottom;
   }
+
   70% {
     stroke-dashoffset: 0;
     opacity: 1;
@@ -116,6 +153,7 @@
     fill: transparent;
     stroke: #ED572B;
   }
+
   90% {
     stroke-dasharray: 2000;
     stroke-dashoffset: 2000;
@@ -124,6 +162,7 @@
     fill: transparent;
     stroke: #ED572B;
   }
+
   100% {
     stroke-dasharray: 2000;
     stroke-dashoffset: 2000;
@@ -142,11 +181,25 @@
   animation: tree-lifecycle 10s ease-in-out infinite;
 }
 
-.tree-sprouting path:nth-child(1) { animation-delay: 0s; }
-.tree-sprouting path:nth-child(2) { animation-delay: 0.7s; }
-.tree-sprouting path:nth-child(3) { animation-delay: 1.1s; }
-.tree-sprouting path:nth-child(4) { animation-delay: 1.5s; }
-.tree-sprouting path:nth-child(5) { animation-delay: 1.9s; }
+.tree-sprouting path:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.tree-sprouting path:nth-child(2) {
+  animation-delay: 0.7s;
+}
+
+.tree-sprouting path:nth-child(3) {
+  animation-delay: 1.1s;
+}
+
+.tree-sprouting path:nth-child(4) {
+  animation-delay: 1.5s;
+}
+
+.tree-sprouting path:nth-child(5) {
+  animation-delay: 1.9s;
+}
 
 /* Dedicated 1-Shot Smooth Preloader Draw + Fill Animation */
 @keyframes tree-preload-draw {
@@ -155,10 +208,12 @@
     stroke-dashoffset: 1200;
     fill: transparent;
   }
+
   65% {
     stroke-dashoffset: 0;
     fill: transparent;
   }
+
   100% {
     stroke-dashoffset: 0;
     fill: #ED572B;
@@ -174,8 +229,15 @@
 
 /* Custom Logo Leaf Sway (Navbar & Footer) */
 @keyframes logo-sway {
-  0%, 100% { transform: rotate(3.5deg); }
-  50% { transform: rotate(-3.5deg); }
+
+  0%,
+  100% {
+    transform: rotate(3.5deg);
+  }
+
+  50% {
+    transform: rotate(-3.5deg);
+  }
 }
 
 .logo-icon-sway {
@@ -184,10 +246,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .tree-sprouting path,
   .logo-icon-sway {
     animation: none !important;
   }
+
   .tree-sprouting path {
     stroke-dashoffset: 0;
     fill: #ED572B;

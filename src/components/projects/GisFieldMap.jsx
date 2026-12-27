@@ -159,7 +159,10 @@ export default function GisFieldMap() {
           </p>
         </div>
 
-        <div className="divide-y divide-neutral-200 overflow-y-auto flex-1">
+        <div
+          data-lenis-prevent
+          className="divide-y divide-neutral-200 overflow-y-auto flex-1 light-scrollbar"
+        >
           {fieldLocations.map((loc) => {
             const active = loc.id === selectedId;
             return (
@@ -167,9 +170,8 @@ export default function GisFieldMap() {
                 key={loc.id}
                 type="button"
                 onClick={() => focusLocation(loc)}
-                className={`w-full text-left p-4 transition-colors ${
-                  active ? 'bg-primary-50/60 border-l-2 border-primary-500' : 'hover:bg-[#F7F6F3]'
-                }`}
+                className={`w-full text-left p-4 transition-colors ${active ? 'bg-primary-50/60 border-l-2 border-primary-500' : 'hover:bg-[#F7F6F3]'
+                  }`}
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-heading text-sm font-bold text-ink">{loc.name}</span>
